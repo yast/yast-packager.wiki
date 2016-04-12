@@ -1,6 +1,6 @@
 # Default Product Patterns
 
-See (FATE#320199](https://fate.suse.com/320199) for more details.
+See [FATE#320199](https://fate.suse.com/320199) for more details.
 
 ## Currently Supported Use Cases
 
