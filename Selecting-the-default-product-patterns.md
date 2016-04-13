@@ -1,5 +1,11 @@
 # Default Product Patterns
 
+The default product (in the libzypp resolvable type meaning) used RPM `Recommends` dependencies to select the default pattern.
+
+However, the problem is that during upgrade the recommended patterns are selected to install or upgrade because recommends are enabled by default in libzypp. This makes troubles when the user has deselected or uninstalled some default patterns before upgrade, the missing patterns will be added. 
+
+The solution is to not (ab)use the `Recommends` dependency for selecting the default patterns but using another mechanism - a specific `Provides` dependency with value `defaultpattern(pattern_name)`. All these tags for the selected products are evaluated by YaST and the specified patterns are selected to install. A product can define  more than one default pattern.
+
 See [FATE#320199](https://fate.suse.com/320199) for more details.
 
 ## Currently Supported Use Cases
@@ -12,7 +18,7 @@ Both are handled the same way - the default patterns for the selected products a
 *Note: The base product pattern is still selected using the `software` ➝ `default_patterns` value from the `control.xml` file. The addons still use the `PATTERNS` value from the `content` file. This should be unified
 and only the `defaultpattern` provides should be used in all cases.*
 
-## Not Supported Use Cases
+## Not (Yet) Supported Use Cases
 
 - Base product upgrade (from a media)
 - Upgrading a base product with addons (from a media)
