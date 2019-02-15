@@ -33,6 +33,11 @@ When starting the YaST package manager in installed system it compares the curre
 
 To force re-selecting the driver packages either remove the appropriate repository from the file or delete the file completely.
 
+## Notes
+
+- Implemented in SLE15-SP1, openSUSE Leap 15.1
+- Requires libzypp >= 17.10.2 (included in the products above)
+
 ## References
 
 - https://bugzilla.suse.com/show_bug.cgi?id=953522
