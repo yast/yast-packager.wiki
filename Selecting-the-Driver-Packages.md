@@ -19,6 +19,10 @@ The [package solver](https://github.com/openSUSE/libsolv) provides several solvi
 
 For selecting the driver packages in the installed system we need to set the very last settings.
 
+## Driver Packages
+
+The driver packages have special `Supplements` tag in format `modalias(<hardware>)`. For example the `virtualbox-guest-tools` has `Supplements` tag with value `modalias(pci:v000080EEd0000BEEFsv*sd*bc*sc*i*)`. (That matches the virtual PCI VGA card emulated by the VirtualBox.)
+
 ## YaST 
 
 The new driver packages should be only pre-selected for new repositories to avoid offering them again when user does not want to install them. Users could taboo the packages to avoid this but that is annoying and not user friendly. So YaST needs to somehow track the repositories for which the driver packages have already been automatically selected.
@@ -37,6 +41,17 @@ To force re-selecting the driver packages either remove the appropriate reposito
 
 - Implemented in SLE15-SP1, openSUSE Leap 15.1
 - Requires libzypp >= 17.10.2 (included in the products above)
+
+## Testing
+
+- You can test it on a bare metal hardware with nVidia graphics card and with the nVidia 3rd party repository.
+- You can test it with any driver package
+  - Get list of installed hardware packages: `rpm -qa --supplements | grep modalias` 
+  - Get the respective package for that supplements: `rpm -q --whatsupplements "modalias(...)"`
+  - Uninstall that package (and remove the `/var/lib/YaST2/system_packages_repos.yaml` config file)
+  - Start the YaST package manager, the package should be preselected to install
+  - :warning: Do not uninstall any mandatory driver packages (e.g. disk controller) otherwise your system will not be able to boot! If you do you have to install it back *before* rebooting or shutting down the system!
+- Specifically for testing in a VirtualBox VM you can try removing the `virtualbox-guest-tools` package, after removing the `/var/lib/YaST2/system_packages_repos.yaml` config file the package should be automatically selected to install.
 
 ## References
 
