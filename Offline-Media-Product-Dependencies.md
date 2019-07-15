@@ -1,6 +1,6 @@
 # :warning: WIP!
 
-## Evaluating the Product Dependencies on the Offline Media
+## Evaluating the Product Dependencies for the Offline Media
 
 ### The Problem
 
